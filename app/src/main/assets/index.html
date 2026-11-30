@@ -1,60 +1,111 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08090b">
-<title>MILO TV</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb"><title>MILO TV</title>
 <style>
-:root{--bg:#08090b;--panel:#121418;--gold:#d7b46a;--muted:#a9abb1;--text:#f4f4f4}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;position:sticky;top:0;background:#08090beF;backdrop-filter:blur(10px);z-index:3;border-bottom:1px solid #ffffff10}
-.logo{font-weight:900;letter-spacing:1.4px;color:var(--gold);font-size:22px}.logo small{font-size:10px;display:block;letter-spacing:3px;color:#ddd}
-button{border:0;color:inherit;background:transparent;font:inherit;cursor:pointer}.searchbtn{font-size:22px}
-main{padding-bottom:80px}.hero{min-height:300px;padding:25px 20px;display:flex;align-items:end;background:linear-gradient(0deg,#08090b 0%,#08090b55 58%,#08090b15),linear-gradient(90deg,#161616,#252018);position:relative;overflow:hidden}
-.hero:after{content:"MILO TV";position:absolute;left:-15px;top:30px;font-size:clamp(50px,18vw,110px);font-weight:900;color:#ffffff08;direction:ltr}
-.hero-content{z-index:1;max-width:600px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:1px}.hero h1{font-size:30px;margin:9px 0}.hero p{color:#d1d1d1;max-width:500px;line-height:1.7;margin:0 0 14px}
-.primary{background:var(--gold);color:#141414;border-radius:9px;padding:11px 20px;font-weight:800}.secondary{border:1px solid #555;border-radius:9px;padding:10px 15px;margin-right:8px}
-section{padding:20px 16px 0}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.section-head h2{font-size:18px;margin:0}.section-head span{font-size:12px;color:var(--muted)}
-.cards{display:flex;gap:12px;overflow:auto;padding-bottom:8px;scrollbar-width:none}.cards::-webkit-scrollbar{display:none}.card{flex:0 0 132px;cursor:pointer}.poster{height:190px;border-radius:10px;background:linear-gradient(135deg,#272727,#121212);overflow:hidden;position:relative}.poster img{width:100%;height:100%;object-fit:cover}.poster .fallback{display:grid;place-items:center;height:100%;font-weight:800;color:#c9a45c;font-size:22px;text-align:center;padding:8px}.card-title{font-size:13px;font-weight:700;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:11px;color:var(--muted);margin-top:3px}
-.loading,.error{padding:12px;color:var(--muted);font-size:13px}.error{color:#e7adad}.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#0d0e11f5;border-top:1px solid #ffffff12;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:5}.nav button{font-size:11px;color:#bbb;display:flex;flex-direction:column;align-items:center;gap:3px}.nav button.active{color:var(--gold)}.nav i{font-size:18px;font-style:normal}
-.searchbox{padding:14px 16px;display:none}.searchbox input{width:100%;background:#181a1e;color:white;border:1px solid #303238;border-radius:10px;padding:12px;font-size:16px}
-.modal{display:none;position:fixed;inset:0;background:#000c;z-index:8;padding:24px;overflow:auto}.modal-content{max-width:520px;margin:20px auto;background:#121418;border-radius:16px;padding:18px}.modal img{width:100%;max-height:260px;object-fit:cover;border-radius:10px}.modal h2{margin:12px 0}.modal p{line-height:1.8;color:#ccc}.close{float:left;font-size:22px;color:#ddd}.video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px}
-@media(min-width:700px){.hero{min-height:430px;padding:45px}.card{flex-basis:170px}.poster{height:245px}section{padding-left:30px;padding-right:30px}}
-</style>
-</head>
+:root{--bg:#090b0e;--surface:#12161c;--gold:#d5b36b;--gold2:#f0d69b;--text:#f7f6f3;--muted:#9da3ad;--line:#ffffff13}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(#090b0ef5,#090b0edb);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:14px clamp(16px,4vw,52px);display:flex;align-items:center;gap:30px}
+.brand{color:var(--gold2);font-weight:900;letter-spacing:2px;font-size:25px;line-height:1;white-space:nowrap}.brand span{display:block;color:#f4f4f4;font-size:9px;letter-spacing:5px;margin-top:6px}
+.navlinks{display:flex;gap:22px;align-items:center;flex:1}.navlinks button,.right button{font-size:13px;color:#d5d7da;white-space:nowrap}.navlinks button:hover,.navlinks button.active{color:var(--gold2)}
+.right{display:flex;gap:12px;align-items:center}.iconbtn{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:#ffffff08}
+.subscribe{border:1px solid #b8995b;border-radius:22px;padding:8px 16px;color:var(--gold2)!important}
+main{padding-bottom:90px}.hero{min-height:clamp(360px,48vw,570px);position:relative;display:flex;align-items:flex-end;overflow:hidden;padding:clamp(22px,5vw,64px);background:radial-gradient(ellipse at 72% 28%,#6a543a40 0%,transparent 40%),linear-gradient(115deg,#101419 5%,#182027 46%,#22221d 100%)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090b0e 0%,#090b0e70 44%,transparent 78%),linear-gradient(0deg,#090b0e 0%,transparent 70%);z-index:1}
+.hero:after{content:"";position:absolute;right:9%;top:12%;width:40%;height:70%;border-radius:48% 52% 30% 70%;border:1px solid #d5b36b18;transform:rotate(-15deg);box-shadow:0 0 100px #d5b36b12,inset 0 0 70px #d5b36b08}
+.hero-copy{position:relative;z-index:2;max-width:620px}.kicker{font-size:12px;color:var(--gold2);letter-spacing:2px;font-weight:700}.hero h1{font-size:clamp(28px,5vw,54px);line-height:1.18;margin:12px 0 14px;font-weight:800}.hero p{max-width:530px;color:#c7cbd1;line-height:1.9;font-size:15px}.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.btn{padding:12px 22px;border-radius:8px;font-weight:700}.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171717}.btn.ghost{border:1px solid #ffffff30;background:#ffffff08;color:white}
+.hero-badge{display:inline-flex;gap:8px;align-items:center;border:1px solid #d5b36b4c;padding:7px 11px;border-radius:6px;color:#e7d5aa;font-size:11px;margin-bottom:5px}
+section{padding:24px clamp(16px,4vw,52px) 0}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.sectionhead h2{font-size:18px;margin:0;font-weight:750}.sectionhead .sub{font-size:11px;color:var(--muted);letter-spacing:1px}.rail{display:flex;gap:14px;overflow:auto;scrollbar-width:none;padding-bottom:10px;scroll-snap-type:x mandatory}.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 clamp(125px,17vw,190px);scroll-snap-align:start;cursor:pointer;transition:transform .22s}.card:hover{transform:translateY(-4px)}.poster{height:clamp(178px,25vw,270px);border-radius:9px;overflow:hidden;background:linear-gradient(150deg,#252a30,#111419);position:relative;border:1px solid #ffffff0c}.poster img{width:100%;height:100%;object-fit:cover;display:block}.poster:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000a)}.fallback{height:100%;display:flex;align-items:end;justify-content:center;padding:18px;text-align:center;color:#e7d5aa;font-weight:800;font-size:17px;background:radial-gradient(circle at 50% 25%,#51432c,#1b1d20 55%,#101216)}.card-title{font-size:13px;font-weight:700;margin-top:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:11px;color:#969da7;margin-top:4px}
+.status{font-size:11px;color:#8b929b}.searchbox{display:none;padding:14px clamp(16px,4vw,52px)}.searchbox input{width:100%;padding:13px 16px;border:1px solid #343940;background:#15191f;color:white;border-radius:10px;font-size:15px;outline:none}
+.categoryrail .card{flex-basis:125px}.categoryrail .poster{height:80px}.categoryrail .fallback{align-items:center;font-size:13px;background:linear-gradient(135deg,#40351f,#191c20)}
+.bottomnav{display:none}.modal{display:none;position:fixed;inset:0;z-index:10;background:#000b;backdrop-filter:blur(8px);padding:20px;overflow:auto}.modalbox{max-width:680px;margin:6vh auto;background:#12161c;border:1px solid var(--line);border-radius:16px;padding:20px}.modal img{width:100%;max-height:300px;object-fit:cover;border-radius:10px}.modal h2{margin:14px 0 8px}.modal p{color:#c4c8ce;line-height:1.8}.close{float:left;font-size:24px}.video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;margin:12px 0}.error,.loading{padding:12px;color:#aab0b8;font-size:13px}.error{color:#e4a8a8}
+footer{text-align:center;color:#727984;padding:30px 16px;font-size:11px;border-top:1px solid var(--line);margin-top:28px}
+@media(max-width:760px){header{padding:12px 14px;gap:12px}.navlinks{gap:12px;overflow:auto}.navlinks button{font-size:12px}.navlinks button:nth-child(n+4){display:none}.brand{font-size:20px}.right .subscribe{display:none}.hero{min-height:430px;padding:24px 18px}.hero h1{font-size:31px}.hero p{font-size:13px}.card{flex-basis:140px}.poster{height:205px}section{padding-top:21px}.bottomnav{position:fixed;display:flex;bottom:0;left:0;right:0;z-index:6;justify-content:space-around;background:#0e1116f5;border-top:1px solid var(--line);padding:10px 4px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(16px)}.bottomnav button{font-size:10px;color:#aab0b8;display:flex;flex-direction:column;align-items:center;gap:4px}.bottomnav button.active{color:var(--gold2)}.bottomnav b{font-size:18px;font-weight:500}}
+
+/* Cross-device and remote-control support */
+button,.card,[role="button"],input{outline:none}
+button:focus-visible,.card:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:4px;box-shadow:0 0 0 5px #d5b36b22}
+.card{scroll-margin:24px}
+@media(min-width:1000px) and (pointer:coarse){.card{flex-basis:210px}.poster{height:300px}}
+@media(min-width:1000px){body.tv-mode header{padding:20px 4vw;gap:36px}body.tv-mode .brand{font-size:32px}body.tv-mode .navlinks{gap:34px}body.tv-mode .navlinks button{font-size:17px}body.tv-mode .hero{min-height:55vh;padding:5vw}body.tv-mode .hero h1{font-size:64px}body.tv-mode .hero p{font-size:20px}body.tv-mode .btn{padding:17px 28px;font-size:18px}body.tv-mode section{padding-left:4vw;padding-right:4vw}body.tv-mode .sectionhead h2{font-size:25px}body.tv-mode .card{flex-basis:230px}body.tv-mode .poster{height:330px}body.tv-mode .card-title{font-size:17px}body.tv-mode .bottomnav{display:none}}
+@media(max-width:760px){button:focus-visible,.card:focus-visible{outline-width:2px;outline-offset:2px}}
+
+
+/* MILO TV Light Premium palette: white, soft gray and calm blue; no gold */
+:root{--bg:#f5f7fb;--surface:#ffffff;--gold:#2563eb;--gold2:#1d4ed8;--text:#172033;--muted:#68758a;--line:#dce3ed}
+body{background:var(--bg);color:var(--text)}
+header{background:linear-gradient(#ffffffef,#f7f9fcf0);border-bottom:1px solid #dce3ed;box-shadow:0 3px 18px #16233a0a}
+.brand{color:#2563eb}.brand span{color:#526079}
+.navlinks button,.right button{color:#46536a}.navlinks button:hover,.navlinks button.active{color:#2563eb}
+.iconbtn{background:#eef3fb;border-color:#d7e1f0;color:#1e40af}.subscribe{border:1px solid #2563eb;color:#2563eb!important}
+.hero{background:radial-gradient(ellipse at 72% 28%,#c8d9f580 0%,transparent 42%),linear-gradient(115deg,#eef3fb 5%,#e3ebf7 46%,#f3f6fc 100%)}
+.hero:before{background:linear-gradient(90deg,#edf3fb 0%,#edf3fbba 44%,transparent 78%),linear-gradient(0deg,#edf3fb 0%,transparent 70%)}
+.hero:after{border-color:#2563eb25;box-shadow:0 0 100px #2563eb10,inset 0 0 70px #2563eb08}
+.kicker{color:#2563eb}.hero h1{color:#162238}.hero p{color:#526079}
+.hero-badge{border:1px solid #2563eb35;color:#1d4ed8;background:#ffffffb5}
+.btn.gold{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:white;box-shadow:0 6px 18px #2563eb22}.btn.ghost{border:1px solid #cbd5e1;background:#ffffffa8;color:#24334b}
+.poster{background:linear-gradient(150deg,#e2e8f0,#cbd5e1);border:1px solid #dbe3ed}.fallback{color:#1e40af;background:radial-gradient(circle at 50% 25%,#dbeafe,#eaf0f8 55%,#d5deec)}
+.status{color:#63718a}.searchbox input{border:1px solid #d3dce9;background:#fff;color:#172033}.categoryrail .fallback{background:linear-gradient(135deg,#dbeafe,#e9eff8)}
+.modal{background:#14203360}.modalbox{background:#fff;border:1px solid #dce3ed;box-shadow:0 18px 55px #15243c20}.modal p{color:#53627a}.error,.loading{color:#63718a}.error{color:#b42318}
+footer{color:#7b879a;border-top:1px solid #dce3ed}
+@media(max-width:760px){.bottomnav{background:#ffffffee;border-top:1px solid #dce3ed;box-shadow:0 -5px 20px #1b2b4308}.bottomnav button{color:#66748b}.bottomnav button.active{color:#2563eb}}
+button:focus-visible,.card:focus-visible,input:focus-visible{outline:3px solid #3b82f6;outline-offset:4px;box-shadow:0 0 0 5px #2563eb20}
+body.tv-mode header{background:#f8fafc}
+
+</style></head>
 <body>
-<header><div class="logo">MILO <small>TV</small></div><button class="searchbtn" aria-label="بحث" onclick="toggleSearch()">⌕</button></header>
-<div class="searchbox" id="searchbox"><input id="search" placeholder="ابحث عن فيلم أو مسلسل..." oninput="searchContent(this.value)"></div>
-<main>
-<div class="hero"><div class="hero-content"><div class="eyebrow">منصة المشاهدة</div><h1>عالمك من الترفيه</h1><p>اكتشف الأفلام والمسلسلات المضافة حديثًا.</p><button class="primary" onclick="showSection('movies')">اكتشف المحتوى</button></div></div>
-<section id="featured"><div class="section-head"><h2>اختياراتنا لك</h2><span id="status">جارٍ تحميل المحتوى…</span></div><div class="cards" id="featuredCards"><div class="loading">نحاول الاتصال بقاعدة البيانات…</div></div></section>
-<section id="movies"><div class="section-head"><h2>أحدث الأفلام</h2><span>Movies</span></div><div class="cards" id="movieCards"><div class="loading">تحميل الأفلام…</div></div></section>
-<section id="series"><div class="section-head"><h2>مسلسلات</h2><span>Series</span></div><div class="cards" id="seriesCards"><div class="loading">تحميل المسلسلات…</div></div></section>
-<section id="categories"><div class="section-head"><h2>التصنيفات</h2><span>Categories</span></div><div class="cards" id="categoryCards"></div></section>
+<header><div class="brand">MILO<span>PREMIUM</span></div>
+<nav class="navlinks"><button class="active" onclick="showSection('home')">الرئيسية</button><button onclick="showSection('movies')">أفلام</button><button onclick="showSection('series')">مسلسلات</button><button onclick="showSection('categories')">التصنيفات</button></nav>
+<div class="right"><button class="iconbtn" aria-label="بحث" onclick="toggleSearch()">⌕</button><button class="subscribe" onclick="showSection('featured')">اكتشف الآن</button></div></header>
+<div class="searchbox" id="searchbox"><input id="search" placeholder="ابحث عن فيلم أو مسلسل أو تصنيف…" oninput="searchContent(this.value)"></div>
+<main id="home">
+<div class="hero"><div class="hero-copy"><div class="hero-badge">✦ مكتبة ترفيهية متجددة</div><div class="kicker">MILO TV · PREMIUM</div><h1>قصص تستحق<br>أن تعيشها.</h1><p>اكتشف عالمًا من الأفلام والمسلسلات. تجربة مشاهدة أنيقة، محتوى متجدد، وكل ما تحب في مكان واحد.</p><div class="actions"><button class="btn gold" onclick="showSection('movies')">▶ &nbsp; اكتشف المحتوى</button><button class="btn ghost" onclick="showFavorites()">♡ &nbsp; قائمتي</button></div></div></div>
+<section id="featured"><div class="sectionhead"><h2>مختارات MILO</h2><span class="status" id="status">جارٍ الاتصال بقاعدة البيانات…</span></div><div class="rail" id="featuredCards"><div class="loading">تحميل المكتبة…</div></div></section>
+<section id="movies"><div class="sectionhead"><h2>أحدث الأفلام</h2><span class="sub">MOVIES</span></div><div class="rail" id="movieCards"><div class="loading">تحميل الأفلام…</div></div></section>
+<section id="series"><div class="sectionhead"><h2>مسلسلات مختارة</h2><span class="sub">SERIES</span></div><div class="rail" id="seriesCards"><div class="loading">تحميل المسلسلات…</div></div></section>
+<section id="categories"><div class="sectionhead"><h2>تصفح حسب النوع</h2><span class="sub">CATEGORIES</span></div><div class="rail categoryrail" id="categoryCards"></div></section>
 </main>
-<nav class="nav"><button class="active" onclick="showSection('featured')"><i>⌂</i>الرئيسية</button><button onclick="showSection('movies')"><i>▣</i>أفلام</button><button onclick="showSection('series')"><i>▤</i>مسلسلات</button><button onclick="toggleSearch()"><i>⌕</i>بحث</button><button onclick="showFavorites()"><i>♡</i>قائمتي</button></nav>
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-content"><button class="close" onclick="closeModal()">×</button><div id="modalBody"></div></div></div>
+<nav class="bottomnav"><button class="active" onclick="showSection('home')"><b>⌂</b>الرئيسية</button><button onclick="showSection('movies')"><b>▣</b>أفلام</button><button onclick="showSection('series')"><b>▤</b>مسلسلات</button><button onclick="toggleSearch()"><b>⌕</b>بحث</button><button onclick="showFavorites()"><b>♡</b>قائمتي</button></nav>
+<footer>MILO TV · تجربة ترفيهية مستقلة</footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><button class="close" onclick="closeModal()">×</button><div id="modalBody"></div></div></div>
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbzSMlr7_dLKIV7BIDXNLp-lkNWn2oLiK6bRRu3btUjKCgmVKc1oxS02MZxybI2SBhNS/exec";
+const API_URL="https://script.google.com/macros/s/AKfycbzSMlr7_dLKIV7BIDXNLp-lkNWn2oLiK6bRRu3btUjKCgmVKc1oxS02MZxybI2SBhNS/exec";
 let movies=[],series=[],categories=[],banners=[],favorites=JSON.parse(localStorage.getItem("miloFavorites")||"[]");
 function field(o,...keys){for(const k of keys){if(o&&o[k]!=null&&String(o[k]).trim())return o[k]}return ""}
 function title(o){return field(o,"TitleArabic","Title","EpisodeTitle","CategoryArabic","CategoryName")||"بدون عنوان"}
 function poster(o){return field(o,"PosterURL","ThumbnailURL","ImageURL","BackdropURL")}
-function renderCards(id,items,type){const root=document.getElementById(id);root.innerHTML="";if(!items||!items.length){root.innerHTML='<div class="loading">لا يوجد محتوى مضاف حتى الآن.</div>';return}
-items.slice(0,30).forEach(item=>{const el=document.createElement("div");el.className="card";let img=poster(item);el.innerHTML=`<div class="poster">${img?`<img loading="lazy" src="${esc(img)}" alt="">`:`<div class="fallback">${esc(title(item))}</div>`}</div><div class="card-title">${esc(title(item))}</div><div class="meta">${esc(field(item,"Year","Category","Rating"))}</div>`;el.onclick=()=>details(item,type);root.appendChild(el)})}
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function load(){try{let data;if(window.MiloNative&&MiloNative.getJSON){data=JSON.parse(MiloNative.getJSON(API_URL+"?action=home"));}else{const res=await fetch(API_URL+"?action=home");if(!res.ok)throw Error("HTTP "+res.status);data=await res.json();}if(!data.success)throw Error(data.message||"API returned failure");movies=(data.movies||[]).filter(x=>active(x));series=(data.series||[]).filter(x=>active(x));categories=data.categories||[];banners=data.banners||[];renderCards("movieCards",movies,"movie");renderCards("seriesCards",series,"series");renderCards("featuredCards",[...movies.filter(x=>truth(x.Featured)),...series.filter(x=>truth(x.Featured))].concat(movies).slice(0,12),"mixed");renderCards("categoryCards",categories,"category");document.getElementById("status").textContent="تم الاتصال";}catch(e){document.getElementById("status").textContent="تعذر الاتصال";["featuredCards","movieCards","seriesCards"].forEach(id=>document.getElementById(id).innerHTML='<div class="error">تعذر تحميل البيانات. تأكد من نشر Apps Script وإتاحة الوصول، ثم جرّب تحديث الصفحة.</div>');console.warn("MILO API:",e)}}
-function active(x){const s=String(x.Status||"").toLowerCase();return !s||s==="active"||s==="فعال"||s==="true"}
-function truth(v){return ["true","1","yes","نعم","فعال"].includes(String(v).toLowerCase())}
-function details(item,type){let image=poster(item),video=field(item,"VideoURL");document.getElementById("modalBody").innerHTML=`${image?`<img src="${esc(image)}">`:""}<h2>${esc(title(item))}</h2><p>${esc(field(item,"Description"))}</p><p>${esc([field(item,"Year"),field(item,"Category"),field(item,"Duration")].filter(Boolean).join(" • "))}</p>${video?`<video class="video" controls playsinline src="${esc(video)}"></video>`:`<p>لا يوجد رابط مشاهدة لهذا المحتوى حاليًا.</p>`}<button class="primary" onclick="favorite('${esc(field(item,'MovieID','SeriesID','ID'))}','${type}')">${favorites.some(f=>f.id===String(field(item,'MovieID','SeriesID','ID')))?'إزالة من قائمتي':'إضافة إلى قائمتي'}</button>`;document.getElementById("modal").style.display="block"}
+function renderCards(id,items,type){let root=document.getElementById(id);root.innerHTML="";if(!items?.length){root.innerHTML='<div class="loading">لا يوجد محتوى منشور حاليًا.</div>';return}items.slice(0,32).forEach(item=>{let el=document.createElement("div");el.className="card";el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-label",title(item));el.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();details(item,type)}});let img=poster(item);el.innerHTML=`<div class="poster">${img?`<img loading="lazy" src="${esc(img)}" alt="${esc(title(item))}">`:`<div class="fallback">${esc(title(item))}</div>`}</div><div class="card-title">${esc(title(item))}</div><div class="meta">${esc([field(item,"Year"),field(item,"Category","CategoryName"),field(item,"Rating")].filter(Boolean).join(" · "))}</div>`;el.onclick=()=>details(item,type);root.appendChild(el)})}
+function active(x){let s=String(x.Status||"").toLowerCase();return !s||s==="active"||s==="فعال"||s==="true"}
+function truth(v){return["true","1","yes","نعم","فعال"].includes(String(v).toLowerCase())}
+async function load(){try{let d;if(window.MiloNative?.getJSON){d=JSON.parse(MiloNative.getJSON(API_URL+"?action=home"))}else{let r=await fetch(API_URL+"?action=home");if(!r.ok)throw Error("HTTP "+r.status);d=await r.json()}if(!d.success)throw Error(d.message||"API failure");movies=(d.movies||[]).filter(active);series=(d.series||[]).filter(active);categories=d.categories||[];banners=d.banners||[];renderCards("movieCards",movies,"movie");renderCards("seriesCards",series,"series");let featured=[...movies.filter(x=>truth(x.Featured)),...series.filter(x=>truth(x.Featured))];renderCards("featuredCards",featured.length?featured:[...movies,...series].slice(0,12),"mixed");renderCards("categoryCards",categories,"category");document.getElementById("status").textContent="متصل · المحتوى محدث"}catch(e){document.getElementById("status").textContent="تعذر الاتصال";["featuredCards","movieCards","seriesCards"].forEach(i=>document.getElementById(i).innerHTML='<div class="error">تعذر تحميل المكتبة. تحقق من رابط Google Sheets وبيانات النشر.</div>');console.warn(e)}}
+function details(item,type){let img=poster(item),video=field(item,"VideoURL"),id=String(field(item,"MovieID","SeriesID","ID"));document.getElementById("modalBody").innerHTML=`${img?`<img src="${esc(img)}" alt="">`:""}<h2>${esc(title(item))}</h2><p>${esc(field(item,"Description"))}</p><p>${esc([field(item,"Year"),field(item,"Category"),field(item,"Duration")].filter(Boolean).join(" · "))}</p>${video?`<video class="video" controls playsinline src="${esc(video)}"></video>`:`<p>رابط المشاهدة غير متوفر حاليًا.</p>`}<button class="btn gold" onclick="favorite('${esc(id)}','${type}')">${favorites.some(f=>f.id===id)?"إزالة من قائمتي":"إضافة إلى قائمتي"}</button>`;document.getElementById("modal").style.display="block"}
 function favorite(id,type){let i=favorites.findIndex(f=>f.id===id);if(i>=0)favorites.splice(i,1);else favorites.push({id,type});localStorage.setItem("miloFavorites",JSON.stringify(favorites));closeModal()}
 function closeModal(){document.getElementById("modal").style.display="none"}
-function toggleSearch(){let box=document.getElementById("searchbox");box.style.display=box.style.display==="block"?"none":"block";if(box.style.display==="block")document.getElementById("search").focus()}
-function searchContent(q){q=q.toLowerCase();renderCards("featuredCards",[...movies,...series].filter(x=>title(x).toLowerCase().includes(q)||String(x.Description||"").toLowerCase().includes(q)),"mixed")}
-function showSection(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth"});document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"))}
-function showFavorites(){const ids=favorites.map(f=>f.id);renderCards("featuredCards",[...movies,...series].filter(x=>ids.includes(String(field(x,"MovieID","SeriesID","ID")))),"mixed");document.getElementById("featured").scrollIntoView({behavior:"smooth"})}
+function toggleSearch(){let b=document.getElementById("searchbox");b.style.display=b.style.display==="block"?"none":"block";if(b.style.display==="block")document.getElementById("search").focus()}
+function searchContent(q){q=q.toLowerCase();let found=[...movies,...series].filter(x=>title(x).toLowerCase().includes(q)||String(x.Description||"").toLowerCase().includes(q));renderCards("featuredCards",found,"search")}
+function showSection(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth"});document.querySelectorAll(".navlinks button,.bottomnav button").forEach(b=>b.classList.remove("active"))}
+function showFavorites(){let ids=favorites.map(f=>f.id);let list=[...movies,...series].filter(x=>ids.includes(String(field(x,"MovieID","SeriesID","ID"))));renderCards("featuredCards",list,"favorites");document.getElementById("featured").scrollIntoView({behavior:"smooth"})}
 load();
-</script>
-</body>
-</html>
+
+// Detect large-screen TV/remote contexts and add spatial arrow navigation.
+(function initRemoteSupport(){
+  const isTV=()=>((window.matchMedia('(min-width: 1000px)').matches) && !window.matchMedia('(pointer: fine)').matches) || /Android TV|Google TV|AFT|BRAVIA|MiTV|SmartTV/i.test(navigator.userAgent);
+  if(isTV()) document.body.classList.add('tv-mode');
+  const focusables=()=>Array.from(document.querySelectorAll('button:not([disabled]),.card[tabindex="0"],input:not([disabled])')).filter(el=>el.offsetParent!==null);
+  document.addEventListener('keydown',e=>{
+    if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){
+      const list=focusables(); if(!list.length)return;
+      let cur=document.activeElement; if(!list.includes(cur)){list[0].focus();e.preventDefault();return;}
+      const rect=cur.getBoundingClientRect(), cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+      const dir=e.key; let candidates=list.filter(el=>el!==cur).map(el=>{const r=el.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;let primary,secondary;if(dir==='ArrowRight'){primary=x-cx;secondary=Math.abs(y-cy)}else if(dir==='ArrowLeft'){primary=cx-x;secondary=Math.abs(y-cy)}else if(dir==='ArrowDown'){primary=y-cy;secondary=Math.abs(x-cx)}else{primary=cy-y;secondary=Math.abs(x-cx)}return{el,primary,secondary}}).filter(x=>x.primary>0).sort((a,b)=>(a.primary+a.secondary*1.8)-(b.primary+b.secondary*1.8));
+      if(candidates.length){e.preventDefault();candidates[0].el.focus();candidates[0].el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});} else if(dir==='ArrowLeft'||dir==='ArrowRight'){const row=cur.closest('.rail');if(row){e.preventDefault();row.scrollBy({left:dir==='ArrowRight'?280:-280,behavior:'smooth'})}}
+    }
+    if(e.key==='Escape'||e.key==='Backspace'){const modal=document.getElementById('modal');if(modal?.style.display==='block'){e.preventDefault();closeModal();return}const sb=document.getElementById('searchbox');if(sb?.style.display==='block'){sb.style.display='none';return}}
+  });
+  document.addEventListener('click',e=>{if(isTV()&&!e.target.closest('input')){const t=e.target.closest('button,.card');if(t&&document.activeElement!==t)t.focus()}});
+})();
+
+</script></body></html>

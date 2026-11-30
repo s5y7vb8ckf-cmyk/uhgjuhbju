@@ -1,18 +1,19 @@
-# MILO TV Android app
+# MILO TV Premium Android Project
 
-Initial Android APK wrapper for the MILO TV Arabic streaming UI. It uses a local HTML interface packaged in WebView and calls the provided Google Apps Script API from a native bridge to avoid browser cross-origin limitations.
+واجهة عربية RTL بتصميم سينمائي فاخر: أسود فحمي، ذهبي هادئ، هيدر رسمي، مساحة Hero، صفوف محتوى، بحث، تفاصيل، مفضلة ومشغل فيديو HTML5.
 
-## Build APK on GitHub
-1. Create a new GitHub repository (e.g. `MILO-TV`).
-2. Upload/push the contents of this project to the repository root.
-3. Open **Actions** tab and run **Build MILO TV APK** (or wait for the main branch push workflow).
-4. Open the successful workflow run and download the `MILO-TV-APK` artifact. It contains `app-debug.apk`.
+## Build APK
+Workflow موجود في `.github/workflows/build-apk.yml`. ارفع المشروع إلى GitHub، ثم من Actions شغّل Build workflow. عند نجاح البناء حمّل artifact باسم `MILO-TV-APK`.
 
-## Build locally
-Install Android SDK and Gradle 8.9+; run:
-`gradle assembleDebug`
-APK path: `app/build/outputs/apk/debug/app-debug.apk`.
+## Data source
+واجهة التطبيق تتصل بواجهة Google Apps Script في `index.html` لقراءة `action=home`. تأكد أن الشيت يحتوي بيانات محتوى مسموح بعرضه وروابط صور/فيديو مناسبة.
 
-API endpoint is set in `app/src/main/assets/index.html`.
 
-This project is an early starter. Verify API response and video URLs with authorized content before release.
+## Device compatibility
+- Android phone: touch, portrait/landscape responsive layout, bottom navigation.
+- TV / large screen: Android TV / Google TV launcher category (Leanback), focus rings and directional remote navigation (D-pad), Enter/OK to open cards, Back/Escape to close dialogs/search.
+- Responsive large-screen styling is applied for TV-like devices.
+
+
+## Updated design palette
+Light premium theme: white and soft gray backgrounds, calm blue accents, no gold. Responsive phone/TV layout and remote focus styling retained.

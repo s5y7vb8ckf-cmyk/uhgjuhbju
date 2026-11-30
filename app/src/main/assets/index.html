@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090b">
+<title>MILO TV</title>
+<style>
+:root{--bg:#08090b;--panel:#121418;--gold:#d7b46a;--muted:#a9abb1;--text:#f4f4f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;position:sticky;top:0;background:#08090beF;backdrop-filter:blur(10px);z-index:3;border-bottom:1px solid #ffffff10}
+.logo{font-weight:900;letter-spacing:1.4px;color:var(--gold);font-size:22px}.logo small{font-size:10px;display:block;letter-spacing:3px;color:#ddd}
+button{border:0;color:inherit;background:transparent;font:inherit;cursor:pointer}.searchbtn{font-size:22px}
+main{padding-bottom:80px}.hero{min-height:300px;padding:25px 20px;display:flex;align-items:end;background:linear-gradient(0deg,#08090b 0%,#08090b55 58%,#08090b15),linear-gradient(90deg,#161616,#252018);position:relative;overflow:hidden}
+.hero:after{content:"MILO TV";position:absolute;left:-15px;top:30px;font-size:clamp(50px,18vw,110px);font-weight:900;color:#ffffff08;direction:ltr}
+.hero-content{z-index:1;max-width:600px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:1px}.hero h1{font-size:30px;margin:9px 0}.hero p{color:#d1d1d1;max-width:500px;line-height:1.7;margin:0 0 14px}
+.primary{background:var(--gold);color:#141414;border-radius:9px;padding:11px 20px;font-weight:800}.secondary{border:1px solid #555;border-radius:9px;padding:10px 15px;margin-right:8px}
+section{padding:20px 16px 0}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.section-head h2{font-size:18px;margin:0}.section-head span{font-size:12px;color:var(--muted)}
+.cards{display:flex;gap:12px;overflow:auto;padding-bottom:8px;scrollbar-width:none}.cards::-webkit-scrollbar{display:none}.card{flex:0 0 132px;cursor:pointer}.poster{height:190px;border-radius:10px;background:linear-gradient(135deg,#272727,#121212);overflow:hidden;position:relative}.poster img{width:100%;height:100%;object-fit:cover}.poster .fallback{display:grid;place-items:center;height:100%;font-weight:800;color:#c9a45c;font-size:22px;text-align:center;padding:8px}.card-title{font-size:13px;font-weight:700;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:11px;color:var(--muted);margin-top:3px}
+.loading,.error{padding:12px;color:var(--muted);font-size:13px}.error{color:#e7adad}.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#0d0e11f5;border-top:1px solid #ffffff12;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:5}.nav button{font-size:11px;color:#bbb;display:flex;flex-direction:column;align-items:center;gap:3px}.nav button.active{color:var(--gold)}.nav i{font-size:18px;font-style:normal}
+.searchbox{padding:14px 16px;display:none}.searchbox input{width:100%;background:#181a1e;color:white;border:1px solid #303238;border-radius:10px;padding:12px;font-size:16px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:8;padding:24px;overflow:auto}.modal-content{max-width:520px;margin:20px auto;background:#121418;border-radius:16px;padding:18px}.modal img{width:100%;max-height:260px;object-fit:cover;border-radius:10px}.modal h2{margin:12px 0}.modal p{line-height:1.8;color:#ccc}.close{float:left;font-size:22px;color:#ddd}.video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px}
+@media(min-width:700px){.hero{min-height:430px;padding:45px}.card{flex-basis:170px}.poster{height:245px}section{padding-left:30px;padding-right:30px}}
+</style>
+</head>
+<body>
+<header><div class="logo">MILO <small>TV</small></div><button class="searchbtn" aria-label="بحث" onclick="toggleSearch()">⌕</button></header>
+<div class="searchbox" id="searchbox"><input id="search" placeholder="ابحث عن فيلم أو مسلسل..." oninput="searchContent(this.value)"></div>
+<main>
+<div class="hero"><div class="hero-content"><div class="eyebrow">منصة المشاهدة</div><h1>عالمك من الترفيه</h1><p>اكتشف الأفلام والمسلسلات المضافة حديثًا.</p><button class="primary" onclick="showSection('movies')">اكتشف المحتوى</button></div></div>
+<section id="featured"><div class="section-head"><h2>اختياراتنا لك</h2><span id="status">جارٍ تحميل المحتوى…</span></div><div class="cards" id="featuredCards"><div class="loading">نحاول الاتصال بقاعدة البيانات…</div></div></section>
+<section id="movies"><div class="section-head"><h2>أحدث الأفلام</h2><span>Movies</span></div><div class="cards" id="movieCards"><div class="loading">تحميل الأفلام…</div></div></section>
+<section id="series"><div class="section-head"><h2>مسلسلات</h2><span>Series</span></div><div class="cards" id="seriesCards"><div class="loading">تحميل المسلسلات…</div></div></section>
+<section id="categories"><div class="section-head"><h2>التصنيفات</h2><span>Categories</span></div><div class="cards" id="categoryCards"></div></section>
+</main>
+<nav class="nav"><button class="active" onclick="showSection('featured')"><i>⌂</i>الرئيسية</button><button onclick="showSection('movies')"><i>▣</i>أفلام</button><button onclick="showSection('series')"><i>▤</i>مسلسلات</button><button onclick="toggleSearch()"><i>⌕</i>بحث</button><button onclick="showFavorites()"><i>♡</i>قائمتي</button></nav>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-content"><button class="close" onclick="closeModal()">×</button><div id="modalBody"></div></div></div>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbzSMlr7_dLKIV7BIDXNLp-lkNWn2oLiK6bRRu3btUjKCgmVKc1oxS02MZxybI2SBhNS/exec";
+let movies=[],series=[],categories=[],banners=[],favorites=JSON.parse(localStorage.getItem("miloFavorites")||"[]");
+function field(o,...keys){for(const k of keys){if(o&&o[k]!=null&&String(o[k]).trim())return o[k]}return ""}
+function title(o){return field(o,"TitleArabic","Title","EpisodeTitle","CategoryArabic","CategoryName")||"بدون عنوان"}
+function poster(o){return field(o,"PosterURL","ThumbnailURL","ImageURL","BackdropURL")}
+function renderCards(id,items,type){const root=document.getElementById(id);root.innerHTML="";if(!items||!items.length){root.innerHTML='<div class="loading">لا يوجد محتوى مضاف حتى الآن.</div>';return}
+items.slice(0,30).forEach(item=>{const el=document.createElement("div");el.className="card";let img=poster(item);el.innerHTML=`<div class="poster">${img?`<img loading="lazy" src="${esc(img)}" alt="">`:`<div class="fallback">${esc(title(item))}</div>`}</div><div class="card-title">${esc(title(item))}</div><div class="meta">${esc(field(item,"Year","Category","Rating"))}</div>`;el.onclick=()=>details(item,type);root.appendChild(el)})}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function load(){try{let data;if(window.MiloNative&&MiloNative.getJSON){data=JSON.parse(MiloNative.getJSON(API_URL+"?action=home"));}else{const res=await fetch(API_URL+"?action=home");if(!res.ok)throw Error("HTTP "+res.status);data=await res.json();}if(!data.success)throw Error(data.message||"API returned failure");movies=(data.movies||[]).filter(x=>active(x));series=(data.series||[]).filter(x=>active(x));categories=data.categories||[];banners=data.banners||[];renderCards("movieCards",movies,"movie");renderCards("seriesCards",series,"series");renderCards("featuredCards",[...movies.filter(x=>truth(x.Featured)),...series.filter(x=>truth(x.Featured))].concat(movies).slice(0,12),"mixed");renderCards("categoryCards",categories,"category");document.getElementById("status").textContent="تم الاتصال";}catch(e){document.getElementById("status").textContent="تعذر الاتصال";["featuredCards","movieCards","seriesCards"].forEach(id=>document.getElementById(id).innerHTML='<div class="error">تعذر تحميل البيانات. تأكد من نشر Apps Script وإتاحة الوصول، ثم جرّب تحديث الصفحة.</div>');console.warn("MILO API:",e)}}
+function active(x){const s=String(x.Status||"").toLowerCase();return !s||s==="active"||s==="فعال"||s==="true"}
+function truth(v){return ["true","1","yes","نعم","فعال"].includes(String(v).toLowerCase())}
+function details(item,type){let image=poster(item),video=field(item,"VideoURL");document.getElementById("modalBody").innerHTML=`${image?`<img src="${esc(image)}">`:""}<h2>${esc(title(item))}</h2><p>${esc(field(item,"Description"))}</p><p>${esc([field(item,"Year"),field(item,"Category"),field(item,"Duration")].filter(Boolean).join(" • "))}</p>${video?`<video class="video" controls playsinline src="${esc(video)}"></video>`:`<p>لا يوجد رابط مشاهدة لهذا المحتوى حاليًا.</p>`}<button class="primary" onclick="favorite('${esc(field(item,'MovieID','SeriesID','ID'))}','${type}')">${favorites.some(f=>f.id===String(field(item,'MovieID','SeriesID','ID')))?'إزالة من قائمتي':'إضافة إلى قائمتي'}</button>`;document.getElementById("modal").style.display="block"}
+function favorite(id,type){let i=favorites.findIndex(f=>f.id===id);if(i>=0)favorites.splice(i,1);else favorites.push({id,type});localStorage.setItem("miloFavorites",JSON.stringify(favorites));closeModal()}
+function closeModal(){document.getElementById("modal").style.display="none"}
+function toggleSearch(){let box=document.getElementById("searchbox");box.style.display=box.style.display==="block"?"none":"block";if(box.style.display==="block")document.getElementById("search").focus()}
+function searchContent(q){q=q.toLowerCase();renderCards("featuredCards",[...movies,...series].filter(x=>title(x).toLowerCase().includes(q)||String(x.Description||"").toLowerCase().includes(q)),"mixed")}
+function showSection(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth"});document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"))}
+function showFavorites(){const ids=favorites.map(f=>f.id);renderCards("featuredCards",[...movies,...series].filter(x=>ids.includes(String(field(x,"MovieID","SeriesID","ID")))),"mixed");document.getElementById("featured").scrollIntoView({behavior:"smooth"})}
+load();
+</script>
+</body>
+</html>
